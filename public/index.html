@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Beautifier - Format Your Queries</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">
+        <span class="theme-toggle-icon" id="themeToggleIcon">🌙</span>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">✨</span>
+                    SQL Beautifier
+                </h1>
+                <p class="subtitle">Transform your SQL queries into beautifully formatted, readable code</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label for="dialect">SQL Dialect:</label>
+                    <select id="dialect" class="select-control">
+                        <option value="sql">Standard SQL</option>
+                        <option value="mysql">MySQL</option>
+                        <option value="postgresql">PostgreSQL</option>
+                        <option value="sqlite">SQLite</option>
+                        <option value="mariadb">MariaDB</option>
+                        <option value="bigquery">BigQuery</option>
+                        <option value="db2">DB2</option>
+                        <option value="n1ql">N1QL</option>
+                        <option value="plsql">PL/SQL</option>
+                        <option value="redshift">Redshift</option>
+                        <option value="spark">Spark</option>
+                        <option value="tsql">T-SQL</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="case">Keyword Case:</label>
+                    <select id="case" class="select-control">
+                        <option value="lower">Lowercase</option>
+                        <option value="upper">Uppercase</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="indent">Indentation:</label>
+                    <select id="indent" class="select-control">
+                        <option value="2">2 spaces</option>
+                        <option value="4">4 spaces</option>
+                        <option value="tab">Tab</option>
+                    </select>
+                </div>
+
+                <button id="formatBtn" class="format-btn">
+                    <span class="btn-icon">🎨</span>
+                    Format SQL
+                </button>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-section">
+                    <div class="editor-header">
+                        <h3>Input SQL</h3>
+                        <div class="editor-actions">
+                            <button id="clearBtn" class="action-btn" title="Clear input">
+                                <span>🗑️</span>
+                            </button>
+                            <button id="sampleBtn" class="action-btn" title="Load sample query">
+                                <span>📝</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="inputLineNumbers"></div>
+                        <textarea id="inputSql" class="sql-editor" placeholder="Paste your SQL query here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="editor-section">
+                    <div class="editor-header">
+                        <h3>Formatted Output</h3>
+                        <div class="editor-actions">
+                            <button id="copyBtn" class="action-btn" title="Copy to clipboard">
+                                <span>📋</span>
+                            </button>
+                            <button id="downloadBtn" class="action-btn" title="Download as file">
+                                <span>💾</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="outputLineNumbers"></div>
+                        <pre id="outputSql" class="sql-output"><code class="language-sql">Your formatted SQL will appear here...</code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; <span id="currentYear">2024</span> SQL Beautifier. Made with ❤️ by <span class="signature">Lucky</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
